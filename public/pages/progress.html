@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress - Star Admin 2 Pro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --sidebar-bg: #0c1427;
+      --sidebar-width: 260px;
+      --topbar-height: 60px;
+      --accent: #1e88e5;
+      --body-bg: #f5f6fa;
+      --text-primary: #2d3748;
+      --text-muted: #718096;
+      --border-color: #e8ecf0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--body-bg); color: var(--text-primary); }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-width);
+      background: var(--sidebar-bg); color: #8a9bb0; padding: 16px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; padding: 0 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-logo {
+      width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-weight: 700;
+      background: linear-gradient(135deg, #1e88e5, #00bcd4); color: #fff;
+    }
+    .nav-link { color: #8a9bb0; padding: 10px 20px; display: block; text-decoration: none; border-left: 3px solid transparent; }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-link.active { color: #1e88e5; background: rgba(30,136,229,0.15); border-left-color: #1e88e5; }
+    .topbar {
+      position: fixed; top: 0; left: var(--sidebar-width); right: 0; height: var(--topbar-height);
+      background: #fff; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 24px;
+    }
+    .main {
+      margin-left: var(--sidebar-width); padding-top: var(--topbar-height); min-height: 100vh;
+    }
+    .content { padding: 24px; }
+    .card {
+      border: 1px solid var(--border-color); border-radius: 12px; background: #fff;
+    }
+    .card-header {
+      border-bottom: 1px solid var(--border-color); padding: 14px 18px; font-weight: 700;
+    }
+    .card-body { padding: 18px; }
+    .label {
+      font-size: 12px; color: var(--text-muted); margin-bottom: 8px; display: flex; justify-content: space-between;
+    }
+    .progress { height: 10px; border-radius: 999px; }
+    .progress + .label { margin-top: 14px; }
+    @media (max-width: 991px) {
+      .sidebar { transform: translateX(-100%); }
+      .topbar { left: 0; }
+      .main { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">S</div>
+      <strong>Star Admin</strong>
+    </a>
+    <nav style="padding-top: 10px;">
+      <a class="nav-link" href="../index.html"><i class="fas fa-th-large me-2"></i>Dashboard</a>
+      <a class="nav-link active" href="./progress.html"><i class="fas fa-chart-line me-2"></i>Progress</a>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <strong>UI Features / Progress</strong>
+  </header>
+
+  <main class="main">
+    <div class="content">
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header">Basic Progress</div>
+            <div class="card-body">
+              <div class="label"><span>Primary</span><span>25%</span></div>
+              <div class="progress"><div class="progress-bar bg-primary" style="width:25%"></div></div>
+              <div class="label"><span>Success</span><span>40%</span></div>
+              <div class="progress"><div class="progress-bar bg-success" style="width:40%"></div></div>
+              <div class="label"><span>Info</span><span>60%</span></div>
+              <div class="progress"><div class="progress-bar bg-info" style="width:60%"></div></div>
+              <div class="label"><span>Warning</span><span>75%</span></div>
+              <div class="progress"><div class="progress-bar bg-warning" style="width:75%"></div></div>
+              <div class="label"><span>Danger</span><span>90%</span></div>
+              <div class="progress"><div class="progress-bar bg-danger" style="width:90%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header">Striped / Animated</div>
+            <div class="card-body">
+              <div class="label"><span>Striped Primary</span><span>35%</span></div>
+              <div class="progress"><div class="progress-bar bg-primary progress-bar-striped" style="width:35%"></div></div>
+              <div class="label"><span>Striped Success</span><span>55%</span></div>
+              <div class="progress"><div class="progress-bar bg-success progress-bar-striped" style="width:55%"></div></div>
+              <div class="label"><span>Animated Info</span><span>70%</span></div>
+              <div class="progress"><div class="progress-bar bg-info progress-bar-striped progress-bar-animated" style="width:70%"></div></div>
+              <div class="label"><span>Animated Warning</span><span>82%</span></div>
+              <div class="progress"><div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" style="width:82%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header">Multiple Bars</div>
+            <div class="card-body">
+              <div class="label"><span>Traffic Mix</span><span>100%</span></div>
+              <div class="progress">
+                <div class="progress-bar bg-primary" style="width:35%"></div>
+                <div class="progress-bar bg-success" style="width:25%"></div>
+                <div class="progress-bar bg-warning" style="width:20%"></div>
+                <div class="progress-bar bg-danger" style="width:20%"></div>
+              </div>
+              <div class="label"><span>Pipeline</span><span>100%</span></div>
+              <div class="progress">
+                <div class="progress-bar bg-info" style="width:50%"></div>
+                <div class="progress-bar bg-secondary" style="width:30%"></div>
+                <div class="progress-bar bg-dark" style="width:20%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header">Sizes</div>
+            <div class="card-body">
+              <div class="label"><span>Small (6px)</span><span>45%</span></div>
+              <div class="progress" style="height:6px;"><div class="progress-bar bg-primary" style="width:45%"></div></div>
+              <div class="label"><span>Default (10px)</span><span>65%</span></div>
+              <div class="progress" style="height:10px;"><div class="progress-bar bg-success" style="width:65%"></div></div>
+              <div class="label"><span>Large (16px)</span><span>80%</span></div>
+              <div class="progress" style="height:16px;"><div class="progress-bar bg-warning" style="width:80%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

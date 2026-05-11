@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}401{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-4">401</h1>
+  <p>Acesso não autorizado.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Voltar</a>
+</div>
+{% endblock %}
+

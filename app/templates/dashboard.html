@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card"><div class="card-body"><h6>Total de Usuários</h6><h3>{{ total_users }}</h3></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body"><h6>Total de Pessoas</h6><h3>{{ total_people }}</h3></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body"><h6>Perfil Atual</h6><h3 class="text-capitalize">{{ current_user.role }}</h3></div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body"><h6>Bem-vindo</h6><h3>{{ current_user.name }}</h3></div></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Admin 2 Pro - Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--sidebar-bg:#0c1427;--sidebar-width:260px;--topbar-height:60px;--accent:#1e88e5;--body-bg:#f5f6fa;--text-primary:#2d3748;--text-muted:#718096;--border-color:#e8ecf0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--body-bg);color:var(--text-primary);font-size:14px}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:var(--sidebar-bg);z-index:1000;display:flex;flex-direction:column;overflow-y:auto}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:0 20px;height:var(--topbar-height);border-bottom:1px solid rgba(255,255,255,.06);text-decoration:none}.brand-logo{width:32px;height:32px;background:linear-gradient(135deg,#1e88e5,#00bcd4);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}.brand-name{font-size:16px;font-weight:600;color:#fff}.brand-name span{color:var(--accent)}
+.sidebar-nav{padding:12px 0}.nav-item{list-style:none}.nav-link{display:flex;gap:10px;padding:10px 20px;color:#8a9bb0;text-decoration:none;border-left:3px solid transparent}.nav-link.active{color:#1e88e5;background:rgba(30,136,229,.15);border-left-color:var(--accent)}
+.topbar{position:fixed;top:0;left:var(--sidebar-width);right:0;height:var(--topbar-height);background:#fff;border-bottom:1px solid var(--border-color);display:flex;align-items:center;padding:0 24px;z-index:999}
+.main-content{margin-left:var(--sidebar-width);padding-top:var(--topbar-height);min-height:100vh}.content-wrapper{padding:24px}
+.card{background:#fff;border-radius:12px;border:1px solid var(--border-color);overflow:hidden}.card-header{padding:16px 20px;border-bottom:1px solid var(--border-color)}.card-title{font-size:14px;font-weight:700}.card-body{padding:20px}
+.btn-demo{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn-pill{border-radius:50px!important}
+.btn-gradient-primary{background:linear-gradient(to right,#1e88e5,#00bcd4);border:none;color:#fff}.btn-gradient-success{background:linear-gradient(to right,#43a047,#66bb6a);border:none;color:#fff}.btn-gradient-danger{background:linear-gradient(to right,#e53935,#ef5350);border:none;color:#fff}
+.btn-inverse-primary{background:rgba(30,136,229,.12);color:#1e88e5;border-color:transparent}.btn-inverse-success{background:rgba(76,175,80,.12);color:#4caf50;border-color:transparent}.btn-inverse-danger{background:rgba(244,67,54,.12);color:#f44336;border-color:transparent}
+.btn-inverse-primary:hover{background:#1e88e5;color:#fff}.btn-inverse-success:hover{background:#4caf50;color:#fff}.btn-inverse-danger:hover{background:#f44336;color:#fff}
+.btn-facebook{background:#3b5998;border-color:#3b5998;color:#fff}.btn-twitter{background:#1da1f2;border-color:#1da1f2;color:#fff}.btn-github{background:#24292e;border-color:#24292e;color:#fff}.btn-whatsapp{background:#25d366;border-color:#25d366;color:#fff}
+.btn-icon-round{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.footer{padding:16px 24px;border-top:1px solid var(--border-color);font-size:12px;color:var(--text-muted)}
+@media (max-width:991px){.sidebar{transform:translateX(-100%)}.main-content{margin-left:0}.topbar{left:0}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <a href="#" class="sidebar-brand"><div class="brand-logo">S</div><div class="brand-name">Star <span>Admin</span></div></a>
+  <nav class="sidebar-nav"><ul><li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-th-large"></i> Dashboard</a></li></ul></nav>
+</aside>
+<header class="topbar"><strong>Dashboard</strong></header>
+<main class="main-content">
+  <div class="content-wrapper">
+    <div class="row g-3 mb-4">
+      <div class="col-xl-8"><div class="card"><div class="card-header"><div class="card-title">Visão Geral de Receita</div></div><div class="card-body"><div style="height:260px"><canvas id="revenueChart"></canvas></div></div></div></div>
+      <div class="col-xl-4"><div class="card"><div class="card-header"><div class="card-title">Origem de Tráfego</div></div><div class="card-body"><div style="height:260px"><canvas id="trafficChart"></canvas></div></div></div></div>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Buttons Style (adaptado do buttons.html)</div></div>
+          <div class="card-body">
+            <div class="btn-demo mb-3">
+              <button class="btn btn-primary">Primary</button><button class="btn btn-success">Success</button><button class="btn btn-danger">Danger</button><button class="btn btn-outline-secondary">Outline</button><button class="btn btn-primary btn-pill">Pill</button>
+            </div>
+            <div class="btn-demo mb-3">
+              <button class="btn btn-gradient-primary">Gradient Primary</button><button class="btn btn-gradient-success">Gradient Success</button><button class="btn btn-gradient-danger">Gradient Danger</button>
+            </div>
+            <div class="btn-demo mb-3">
+              <button class="btn btn-inverse-primary">Inverse Primary</button><button class="btn btn-inverse-success">Inverse Success</button><button class="btn btn-inverse-danger">Inverse Danger</button>
+            </div>
+            <div class="btn-demo">
+              <button class="btn btn-facebook btn-icon-round"><i class="fab fa-facebook-f"></i></button><button class="btn btn-twitter btn-icon-round"><i class="fab fa-twitter"></i></button><button class="btn btn-github btn-icon-round"><i class="fab fa-github"></i></button><button class="btn btn-whatsapp btn-icon-round"><i class="fab fa-whatsapp"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">© 2026 Star Admin 2 Pro. Todos os direitos reservados.</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+new Chart(document.getElementById('revenueChart').getContext('2d'),{type:'line',data:{labels:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],datasets:[{label:'2024',data:[32000,38000,31000,45000,42000,50000,48000,55000,52000,60000,58000,70000],borderColor:'#1e88e5',backgroundColor:'rgba(30,136,229,.08)',fill:true,tension:.4}]} ,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('trafficChart').getContext('2d'),{type:'doughnut',data:{labels:['Orgânico','Social','Direto','E-mail'],datasets:[{data:[42,28,18,12],backgroundColor:['#1e88e5','#4caf50','#ff9800','#9c27b0']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+</script>
+</body>
+</html>
